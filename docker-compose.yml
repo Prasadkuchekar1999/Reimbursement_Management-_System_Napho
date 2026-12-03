@@ -1,0 +1,22 @@
+# Run the whole app with:  docker compose up --build
+# Then open http://localhost:5173
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      DB_PATH: /data/db.sqlite3
+    volumes:
+      - db-data:/data        # keeps the SQLite database between restarts
+    ports:
+      - "8000:8000"          # API, e.g. http://localhost:8000/api/users/
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"            # the app
+
+volumes:
+  db-data:
